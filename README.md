@@ -15,6 +15,9 @@ hadeethenc-api-docs/
   public/favicon.ico        hadeethenc.com's favicon
   public/openapi.json       the API as OpenAPI 3.1, written by hand (committed)
   scripts/check-openapi.mjs compares openapi.json with the live API
+  src/plugins/rehype-base-links.mjs  adds the base path (/Hadith-Enc-Docs) to links in the pages
+  src/routeData.ts          adds it to the hero buttons
+  .github/workflows/deploy.yml  builds and publishes to GitHub Pages on push to main
   dist/                     the build output (not committed)
 ```
 
@@ -55,7 +58,13 @@ npm run build          # -> dist/
 - `/openapi.json`.
 - `/llms.txt`, `/llms-full.txt`, `/llms-small.txt`: the English docs as Markdown, for assistants and agents (starlight-llms-txt).
 
-`dist/` is static: serve it from any web server or static host. `site` in `astro.config.mjs` is set to `https://docs.hadeethenc.com`; change it if the docs are published elsewhere.
+## Publish
+
+The site is published on GitHub Pages at https://abdullatifalshafei.github.io/Hadith-Enc-Docs/. `.github/workflows/deploy.yml` builds and deploys it on every push to `main`; the repository's Pages source must be set to **GitHub Actions** (Settings > Pages).
+
+Because it is a project site, everything lives under `/Hadith-Enc-Docs/`. Write links in the pages as `/reference/hadeeths/` anyway: `src/plugins/rehype-base-links.mjs` adds the base to links in the pages and on cards, and `src/routeData.ts` to the hero buttons.
+
+To serve it from a custom domain at its root, build with `SITE=https://docs.example.com BASE=/ npm run build` (or change the defaults in `astro.config.mjs`) and add the domain in Settings > Pages.
 
 ## When the API changes
 

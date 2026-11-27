@@ -5,16 +5,28 @@
 // language switcher maps page to page. The sidebar is declared here (labels
 // translated inline) so the order is the reading order, not the alphabet.
 //
-// `site` is the host these docs are expected to be published on; change it
-// if they go elsewhere (the sitemap and llms.txt links are built from it).
+// Published on GitHub Pages as a project site, so it lives under a base path:
+// https://abdullatifalshafei.github.io/Hadith-Enc-Docs/. Pages link to each
+// other as `/reference/...`; rehype-base-links and routeData.ts add the base
+// at build. For a custom domain at its root, set SITE and BASE=/ (or change
+// the defaults below); nothing else needs to change.
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import rehypeBaseLinks from './src/plugins/rehype-base-links.mjs';
 
 const t = (en, ar) => ({ label: en, translations: { ar } });
 
+const site = process.env.SITE || 'https://abdullatifalshafei.github.io';
+const base = process.env.BASE || '/Hadith-Enc-Docs';
+const docsUrl = site + base.replace(/\/$/, '');
+
 export default defineConfig({
-  site: 'https://docs.hadeethenc.com',
+  site,
+  base,
+  markdown: {
+    rehypePlugins: [[rehypeBaseLinks, { base }]],
+  },
   integrations: [
     starlight({
       title: { en: 'HadeethEnc API', ar: 'واجهة موسوعة الأحاديث النبوية البرمجية' },
@@ -40,6 +52,8 @@ export default defineConfig({
       components: {
         ThemeProvider: './src/components/ThemeProvider.astro',
       },
+      // Adds the base path to the hero buttons' links.
+      routeMiddleware: './src/routeData.ts',
       head: [
         {
           tag: 'link',
@@ -76,7 +90,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'HadeethEnc API',
           description:
-            'Public, read-only JSON API over HadeethEnc.com: authentic hadiths with their text, grade, source, simplified explanation, benefits and word meanings, in Arabic and translated into dozens of languages, organised in a category tree. Base URL https://hadeethenc.com/api/v1, no authentication. An MCP server at https://hadeethenc.com/mcp/ exposes the same data as tools. Machine-readable contract: /openapi.json',
+            'Public, read-only JSON API over HadeethEnc.com: authentic hadiths with their text, grade, source, simplified explanation, benefits and word meanings, in Arabic and translated into dozens of languages, organised in a category tree. Base URL https://hadeethenc.com/api/v1, no authentication. An MCP server at https://hadeethenc.com/mcp/ exposes the same data as tools. Machine-readable contract: ' + docsUrl + '/openapi.json',
           details:
             'The site is bilingual; the English pages are the reference. Ids and counts are returned as strings. Arabic text is returned as is, with its diacritics.',
           promote: ['index*', 'getting-started*', 'reference/**'],
