@@ -1,0 +1,91 @@
+---
+title: واجهة موسوعة الأحاديث النبوية البرمجية
+description: واجهة JSON عامة وخادم MCP لموسوعة الأحاديث النبوية HadeethEnc.com، مع شروح ميسرة وترجمات بعشرات اللغات.
+template: splash
+hero:
+  tagline: أحاديث نبوية مع بيان درجتها وتخريجها وشرحها وفوائدها، بالعربية ومترجمة إلى أكثر من 70 لغة. يمكنك الوصول إلى كل ذلك من خلال واجهة JSON واحدة، دون مفتاح وصول أو تسجيل.
+  actions:
+    - text: ابدأ من هنا
+      link: /ar/getting-started/
+      icon: left-arrow
+    - text: مرجع الواجهة
+      link: /ar/reference/hadeeths/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+```
+https://hadeethenc.com/api/v1
+```
+
+<CardGrid>
+  <LinkCard title="الأحاديث" href="/ar/reference/hadeeths/" description="اعرض حديثًا واحدًا أو عدة أحاديث كاملة: النص والدرجة والتخريج والشرح والفوائد ومعاني الكلمات والمراجع." />
+  <LinkCard title="التصنيفات" href="/ar/reference/categories/" description="تصفّح شجرة التصنيفات بكل لغة، مع عدد الأحاديث في كل تصنيف." />
+  <LinkCard title="البحث" href="/ar/reference/search/" description="ابحث عن الأحاديث بكلمة أو عبارة بأي لغة، مع تحديد الكلمات المطابقة." />
+  <LinkCard title="خادم MCP" href="/ar/reference/mcp/" description="استخدم محتوى الموسوعة في مساعدات الذكاء الاصطناعي من خلال أدوات MCP." />
+</CardGrid>
+
+## معلومات الواجهة
+
+| البند | القيمة |
+|---|---|
+| عنوان الواجهة | `https://hadeethenc.com/api/v1` |
+| تنسيق الاستجابة | JSON بترميز UTF-8. يأتي النص العربي بتشكيله كما في المصدر. المعرّفات والأعداد نصوص (strings). |
+| المصادقة | غير مطلوبة. جميع المسارات عامة وللقراءة فقط. |
+| CORS | مفعّل لكل المصادر، لذلك يمكنك استدعاء الواجهة من المتصفح مباشرة. |
+| MCP | خادم MCP (بروتوكول لربط مساعدات الذكاء الاصطناعي بمصادر البيانات) على `https://hadeethenc.com/mcp/`، وفيه أربع أدوات. انظر [خادم MCP](/ar/reference/mcp/). |
+| ملفات التوثيق والأدوات | التوثيق بصيغة Markdown لأدوات الذكاء الاصطناعي في [/llms.txt](/llms.txt) و[/llms-full.txt](/llms-full.txt)، ووصف الواجهة بمعيار OpenAPI في [/openapi.json](/openapi.json). |
+| الشروط | الاستخدام مجاني، بشرط عدم تغيير المحتوى وذكر مصدره. انظر [شروط الاستخدام](/ar/terms/). |
+
+## جرّب أول طلب
+
+<Tabs syncKey="lang">
+  <TabItem label="curl">
+    ```bash
+    curl "https://hadeethenc.com/api/v1/hadeeths/one/?id=2962&language=ar"
+    ```
+  </TabItem>
+  <TabItem label="JavaScript">
+    ```js
+    const res = await fetch("https://hadeethenc.com/api/v1/hadeeths/one/?id=2962&language=ar");
+    const hadith = await res.json();
+    console.log(hadith.title, hadith.grade); // أول ما يقضى بين الناس يوم القيامة في الدماء صحيح
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    import requests
+
+    r = requests.get("https://hadeethenc.com/api/v1/hadeeths/one/", params={"id": 2962, "language": "ar"})
+    hadith = r.json()
+    print(hadith["title"], hadith["grade"])
+    ```
+  </TabItem>
+</Tabs>
+
+```json
+{
+  "id": "2962",
+  "title": "أول ما يقضى بين الناس يوم القيامة في الدماء",
+  "hadeeth": "عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «أَوَّلُ مَا يُقْضَى بَيْنَ النَّاسِ يَوْمَ الْقِيَامَةِ فِي الدِّمَاءِ».",
+  "attribution": "متفق عليه",
+  "grade": "صحيح",
+  "explanation": "ذَكَرَ النبيُّ صلى الله عليه وسلم أنَّ أوَّلَ ما يُحْكَمُ بين الناس في ظُلمِ بعضِهم بعضًا يومَ القيامة: في الدماء، كالقتل والجروح.",
+  "hints": ["عِظَمُ أمر الدِّماء، فإنَّ البَدَاءةَ تكونُ بالأهم.", "..."],
+  "categories": ["85", "219"],
+  "translations": ["ar", "bn", "bs", "en", "es", "fa", "id", "..."],
+  "hadeeth_intro": "عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ:",
+  "words_meanings": [],
+  "reference": "صحيح البخاري (9/ 2) (6864).\nصحيح مسلم (3/ 1304) (1678).\n..."
+}
+```
+
+<CardGrid>
+  <Card title="التالي: ابدأ من هنا" icon="rocket">
+    اللغات والمعرّفات وتقسيم النتائج إلى صفحات والأخطاء، في خمس دقائق. [اقرأ الدليل](/ar/getting-started/).
+  </Card>
+  <Card title="جرّب الطلبات من المتصفح" icon="laptop">
+    جرّب كل المسارات مباشرة من [صفحة OpenAPI](/ar/reference/openapi/).
+  </Card>
+</CardGrid>

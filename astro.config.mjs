@@ -1,0 +1,88 @@
+// HadeethEnc API docs - Starlight.
+//
+// Same layout as the Islamenc docs (Islamenc/api-docs): English is the default
+// locale at the site root, Arabic under /ar/ with the same file names, so the
+// language switcher maps page to page. The sidebar is declared here (labels
+// translated inline) so the order is the reading order, not the alphabet.
+//
+// `site` is the host these docs are expected to be published on; change it
+// if they go elsewhere (the sitemap and llms.txt links are built from it).
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightLlmsTxt from 'starlight-llms-txt';
+
+const t = (en, ar) => ({ label: en, translations: { ar } });
+
+export default defineConfig({
+  site: 'https://docs.hadeethenc.com',
+  integrations: [
+    starlight({
+      title: { en: 'HadeethEnc API', ar: 'واجهة موسوعة الأحاديث النبوية البرمجية' },
+      description:
+        'Developer documentation for the HadeethEnc API: authentic hadiths with simplified explanations, their benefits and translations in dozens of languages, over a public JSON API and an MCP server.',
+      // hadeethenc.com's logo (assets_v2/images/new_logo.png). Its text is
+      // near-black, so the dark copy lightens the text and keeps the green.
+      // The logo carries the name in both languages, so it replaces the title.
+      logo: {
+        light: './src/assets/logo-light.png',
+        dark: './src/assets/logo-dark.png',
+        alt: 'HadeethEnc.com - موسوعة الأحاديث النبوية',
+        replacesTitle: true,
+      },
+      // hadeethenc.com's own favicon.
+      favicon: '/favicon.ico',
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        ar: { label: 'العربية', lang: 'ar', dir: 'rtl' },
+      },
+      customCss: ['./src/styles/custom.css'],
+      components: {
+        ThemeProvider: './src/components/ThemeProvider.astro',
+      },
+      head: [
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap',
+          },
+        },
+      ],
+      sidebar: [
+        { ...t('Getting started', 'ابدأ من هنا'), slug: 'getting-started' },
+        { ...t('Concepts', 'المفاهيم'), slug: 'concepts' },
+        {
+          ...t('Reference', 'المرجع'),
+          items: [
+            { ...t('Languages', 'اللغات'), slug: 'reference/languages' },
+            { ...t('Categories', 'التصنيفات'), slug: 'reference/categories' },
+            { ...t('Hadiths', 'الأحاديث'), slug: 'reference/hadeeths' },
+            { ...t('Search', 'البحث'), slug: 'reference/search' },
+            { ...t('MCP server', 'خادم MCP'), slug: 'reference/mcp' },
+            { ...t('OpenAPI', 'OpenAPI'), slug: 'reference/openapi' },
+          ],
+        },
+        { ...t('Terms of use', 'شروط الاستخدام'), slug: 'terms' },
+        { ...t('Changelog', 'سجل التغييرات'), slug: 'changelog' },
+      ],
+      // /llms.txt, /llms-full.txt and /llms-small.txt: the docs as Markdown
+      // for assistants and agents, beside the OpenAPI file and the MCP server.
+      plugins: [
+        starlightLlmsTxt({
+          projectName: 'HadeethEnc API',
+          description:
+            'Public, read-only JSON API over HadeethEnc.com: authentic hadiths with their text, grade, source, simplified explanation, benefits and word meanings, in Arabic and translated into dozens of languages, organised in a category tree. Base URL https://hadeethenc.com/api/v1, no authentication. An MCP server at https://hadeethenc.com/mcp/ exposes the same data as tools. Machine-readable contract: /openapi.json',
+          details:
+            'The site is bilingual; the English pages are the reference. Ids and counts are returned as strings. Arabic text is returned as is, with its diacritics.',
+          promote: ['index*', 'getting-started*', 'reference/**'],
+          exclude: ['ar/**'],
+        }),
+      ],
+    }),
+  ],
+});

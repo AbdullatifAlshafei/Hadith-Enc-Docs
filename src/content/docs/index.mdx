@@ -1,0 +1,91 @@
+---
+title: HadeethEnc API
+description: A public JSON API and an MCP server over HadeethEnc.com, the encyclopedia of translated Prophetic hadiths with simplified explanations.
+template: splash
+hero:
+  tagline: Authentic Prophetic hadiths with their grade, source, simplified explanation and benefits, in Arabic and translated into more than 70 languages, over one public JSON API. No key, no sign-up.
+  actions:
+    - text: Get started
+      link: /getting-started/
+      icon: right-arrow
+    - text: API reference
+      link: /reference/hadeeths/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+```
+https://hadeethenc.com/api/v1
+```
+
+<CardGrid>
+  <LinkCard title="Hadiths" href="/reference/hadeeths/" description="One hadith or several in full: text, grade, source, explanation, benefits, word meanings and references." />
+  <LinkCard title="Categories" href="/reference/categories/" description="The category tree in each language, with the number of hadiths under every category." />
+  <LinkCard title="Search" href="/reference/search/" description="Find hadiths by a word or phrase in any language, with the matches marked." />
+  <LinkCard title="MCP server" href="/reference/mcp/" description="The same data as tools for AI assistants, over Streamable HTTP." />
+</CardGrid>
+
+## In short
+
+| Item | Value |
+|---|---|
+| Base URL | `https://hadeethenc.com/api/v1` |
+| Format | JSON, UTF-8. Arabic text comes back as is, with its diacritics. Ids and counts are strings. |
+| Authentication | None. Every endpoint is public and read-only. |
+| CORS | Open to every origin: the API can be called from a browser. |
+| MCP | `https://hadeethenc.com/mcp/`, four tools. See [MCP server](/reference/mcp/). |
+| For assistants | [/llms.txt](/llms.txt) and [/llms-full.txt](/llms-full.txt) hold these docs as Markdown; [/openapi.json](/openapi.json) is the machine-readable contract. |
+| Terms | Free to use, unmodified and with attribution. See [Terms of use](/terms/). |
+
+## Your first request
+
+<Tabs syncKey="lang">
+  <TabItem label="curl">
+    ```bash
+    curl "https://hadeethenc.com/api/v1/hadeeths/one/?id=2962&language=en"
+    ```
+  </TabItem>
+  <TabItem label="JavaScript">
+    ```js
+    const res = await fetch("https://hadeethenc.com/api/v1/hadeeths/one/?id=2962&language=en");
+    const hadith = await res.json();
+    console.log(hadith.title, hadith.grade); // The first cases to be settled ... Authentic
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    import requests
+
+    r = requests.get("https://hadeethenc.com/api/v1/hadeeths/one/", params={"id": 2962, "language": "en"})
+    hadith = r.json()
+    print(hadith["title"], hadith["grade"])
+    ```
+  </TabItem>
+</Tabs>
+
+```json
+{
+  "id": "2962",
+  "title": "The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide)",
+  "hadeeth": "‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said: \"The first cases to be settled among people on the Day of Judgement will be the cases of blood (homicide).\"",
+  "attribution": "Agreed upon",
+  "grade": "Authentic",
+  "explanation": "The Prophet (may Allah's peace and blessings be upon him) mentioned that the first cases to be settled on the Day of Judgment, regarding the injustices committed among people, would be the cases of blood like homicide and the infliction of wounds.",
+  "hints": ["The significance of the cases of blood, for what is most important always comes first.", "..."],
+  "categories": ["85", "219"],
+  "translations": ["ar", "bn", "bs", "en", "es", "fa", "id", "..."],
+  "hadeeth_intro": "‘Abdullah ibn Mas‘ūd (may Allah be pleased with him) reported that the Messenger of Allah (may Allah's peace and blessings be upon him) said:",
+  "hadeeth_ar": "عَنْ عَبْدِ اللهِ بنِ مَسْعُودٍ رضي الله عنه قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «أَوَّلُ مَا يُقْضَى بَيْنَ النَّاسِ يَوْمَ الْقِيَامَةِ فِي الدِّمَاءِ».",
+  "grade_ar": "صحيح"
+}
+```
+
+<CardGrid>
+  <Card title="Next: getting started" icon="rocket">
+    Languages, ids, pagination and errors, in five minutes. [Read it](/getting-started/).
+  </Card>
+  <Card title="Try it in the browser" icon="laptop">
+    Every endpoint with a built-in client on the [OpenAPI page](/reference/openapi/).
+  </Card>
+</CardGrid>

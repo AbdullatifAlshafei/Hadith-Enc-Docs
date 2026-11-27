@@ -1,0 +1,347 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HadeethEnc API",
+    "version": "1",
+    "description": "The public, read-only endpoints of HadeethEnc.com. Base URL: https://hadeethenc.com/api/v1. No authentication. Written by hand from the live API; ids and counts are strings."
+  },
+  "servers": [{ "url": "https://hadeethenc.com/api/v1", "description": "Production" }],
+  "tags": [
+    { "name": "Languages" },
+    { "name": "Categories" },
+    { "name": "Hadiths" },
+    { "name": "Search" }
+  ],
+  "paths": {
+    "/languages": {
+      "get": {
+        "tags": ["Languages"],
+        "operationId": "listLanguages",
+        "summary": "List the languages",
+        "description": "Every language the site is available in, with its ISO code and its name in that language.",
+        "responses": {
+          "200": {
+            "description": "The languages.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Language" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/list/": {
+      "get": {
+        "tags": ["Categories"],
+        "operationId": "listCategories",
+        "summary": "List all categories",
+        "description": "The whole category tree, flat: every category with its parent. Root categories have parent_id null.",
+        "parameters": [{ "$ref": "#/components/parameters/languageOptional" }],
+        "responses": {
+          "200": {
+            "description": "The categories. An unknown language answers 200 with an empty body.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/roots/": {
+      "get": {
+        "tags": ["Categories"],
+        "operationId": "listRootCategories",
+        "summary": "List the root categories",
+        "description": "The top level of the category tree.",
+        "parameters": [{ "$ref": "#/components/parameters/languageOptional" }],
+        "responses": {
+          "200": {
+            "description": "The root categories.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hadeeths/list/": {
+      "get": {
+        "tags": ["Hadiths"],
+        "operationId": "listHadeeths",
+        "summary": "List the hadiths of a category",
+        "description": "The hadiths in a category and every category under it, one page at a time, with their title in the requested language.",
+        "parameters": [
+          { "$ref": "#/components/parameters/languageRequired" },
+          {
+            "name": "category_id",
+            "in": "query",
+            "required": true,
+            "description": "A category id from /categories/list/. An unknown id answers 500.",
+            "schema": { "type": "string", "example": "1" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number, from 1. Past the last page, data is empty.",
+            "schema": { "type": "integer", "default": 1, "minimum": 1 }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Hadiths per page.",
+            "schema": { "type": "integer", "default": 20, "minimum": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of hadiths.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/HadeethSummary" } },
+                    "meta": { "$ref": "#/components/schemas/PageMeta" }
+                  }
+                }
+              }
+            }
+          },
+          "404": { "description": "language or category_id missing. Empty body." },
+          "500": { "description": "category_id does not exist." }
+        }
+      }
+    },
+    "/hadeeths/one/": {
+      "get": {
+        "tags": ["Hadiths"],
+        "operationId": "getHadeeth",
+        "summary": "Get one hadith",
+        "description": "One hadith in full. In Arabic: text, grade, source, explanation, benefits, word meanings and references. In another language: the translated fields, with the Arabic original beside them in *_ar fields.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "The hadith id.",
+            "schema": { "type": "string", "example": "2962" }
+          },
+          { "$ref": "#/components/parameters/languageOptional" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The hadith.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "$ref": "#/components/schemas/HadeethArabic" },
+                    { "$ref": "#/components/schemas/HadeethTranslated" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": { "description": "No such hadith, not translated into this language, or id missing. Empty body." }
+        }
+      }
+    },
+    "/hadeeths/multiple/": {
+      "get": {
+        "tags": ["Hadiths"],
+        "operationId": "getHadeeths",
+        "summary": "Get several hadiths",
+        "description": "Several hadiths in full in one request, in the same shape as /hadeeths/one/. Ids that do not exist in the language are left out.",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "description": "Comma-separated hadith ids. Without it the answer is [].",
+            "schema": { "type": "string", "example": "2962,4560" }
+          },
+          { "$ref": "#/components/parameters/languageOptional" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The hadiths found, in the order of ids.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      { "$ref": "#/components/schemas/HadeethArabic" },
+                      { "$ref": "#/components/schemas/HadeethTranslated" }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/hadeeths/search/": {
+      "get": {
+        "tags": ["Search"],
+        "operationId": "searchHadeeths",
+        "summary": "Search hadiths",
+        "description": "Hadiths whose text matches a word or phrase in one language, with the matches marked. At most 100 results, no pagination.",
+        "parameters": [
+          {
+            "name": "phrase",
+            "in": "query",
+            "required": true,
+            "description": "The word or phrase, 3 to 120 characters. Shorter or longer answers 400.",
+            "schema": { "type": "string", "minLength": 3, "maxLength": 120, "example": "intention" }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": true,
+            "description": "The language to search in. Without it the answer is 204 No Content.",
+            "schema": { "type": "string", "example": "en" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The matches. When nothing matches, an object { suggestions: {...} } instead of an array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "type": "array", "items": { "$ref": "#/components/schemas/SearchResult" } },
+                    {
+                      "type": "object",
+                      "properties": { "suggestions": { "type": "object" } }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "204": { "description": "language missing." },
+          "400": { "description": "phrase shorter than 3 or longer than 120 characters." }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "languageOptional": {
+        "name": "language",
+        "in": "query",
+        "required": false,
+        "description": "ISO code from /languages. Defaults to Arabic.",
+        "schema": { "type": "string", "default": "ar", "example": "en" }
+      },
+      "languageRequired": {
+        "name": "language",
+        "in": "query",
+        "required": true,
+        "description": "ISO code from /languages.",
+        "schema": { "type": "string", "example": "en" }
+      }
+    },
+    "schemas": {
+      "Language": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string", "example": "en" },
+          "native": { "type": "string", "example": "English" }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "1" },
+          "title": { "type": "string", "example": "The Noble Qur'an and Qur'anic Sciences" },
+          "hadeeths_count": { "type": "string", "description": "Hadiths in this category and below it, in this language.", "example": "81" },
+          "parent_id": { "type": ["string", "null"], "example": null }
+        }
+      },
+      "HadeethSummary": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "5913" },
+          "title": { "type": "string" },
+          "translations": { "type": "array", "items": { "type": "string" }, "description": "Language codes the hadith is translated into." }
+        }
+      },
+      "PageMeta": {
+        "type": "object",
+        "properties": {
+          "current_page": { "type": ["string", "integer"], "description": "Echoes page: a string when page was given, the number 1 otherwise." },
+          "last_page": { "type": "integer" },
+          "total_items": { "type": "integer" },
+          "per_page": { "type": "string" }
+        }
+      },
+      "WordMeaning": {
+        "type": "object",
+        "properties": {
+          "word": { "type": "string" },
+          "meaning": { "type": "string" }
+        }
+      },
+      "HadeethArabic": {
+        "type": "object",
+        "description": "language=ar (or no language).",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "hadeeth": { "type": "string", "description": "The full text: chain opening and the Prophet's words." },
+          "attribution": { "type": "string", "description": "Who reported it, e.g. متفق عليه." },
+          "grade": { "type": "string", "description": "Authenticity grade, e.g. صحيح." },
+          "explanation": { "type": "string" },
+          "hints": { "type": "array", "items": { "type": "string" }, "description": "Benefits drawn from the hadith (fawa'id)." },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "translations": { "type": "array", "items": { "type": "string" } },
+          "hadeeth_intro": { "type": "string", "description": "The opening of the text, before the Prophet's words." },
+          "words_meanings": { "type": "array", "items": { "$ref": "#/components/schemas/WordMeaning" } },
+          "reference": { "type": "string", "description": "The sources, one per line." }
+        }
+      },
+      "HadeethTranslated": {
+        "type": "object",
+        "description": "Any language other than Arabic.",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "hadeeth": { "type": "string" },
+          "attribution": { "type": "string" },
+          "grade": { "type": "string" },
+          "explanation": { "type": "string" },
+          "hints": { "type": "array", "items": { "type": "string" } },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "translations": { "type": "array", "items": { "type": "string" } },
+          "hadeeth_intro": { "type": "string" },
+          "hadeeth_ar": { "type": "string" },
+          "hadeeth_intro_ar": { "type": "string" },
+          "explanation_ar": { "type": "string" },
+          "hints_ar": { "type": "array", "items": { "type": "string" } },
+          "words_meanings_ar": { "type": "array", "items": { "$ref": "#/components/schemas/WordMeaning" } },
+          "attribution_ar": { "type": "string" },
+          "grade_ar": { "type": "string" }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "hadith_text": { "type": "string" },
+          "hadith_text_highlights": { "type": "string", "description": "hadith_text with each match wrapped in <mark>." }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+---
+title: OpenAPI
+description: The public endpoints as an OpenAPI 3 document, rendered with a built-in client to try requests from the browser.
+tableOfContents: false
+---
+
+The public endpoints as an OpenAPI 3 document, rendered below with a client to try every request from this page. The same file is available for code generators and API clients:
+
+- [/openapi.json](/openapi.json): the seven endpoints with their parameters and response fields.
+
+HadeethEnc does not publish an OpenAPI document of its own; this one is written from the live API and checked against it before each release of these docs.
+
+Open an endpoint, fill its parameters and **Send**; the request goes straight to `https://hadeethenc.com/api/v1`.
+
+import ScalarReference from '../../../components/ScalarReference.astro';
+
+<ScalarReference />

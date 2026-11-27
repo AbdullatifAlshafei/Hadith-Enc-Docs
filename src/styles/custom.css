@@ -1,0 +1,87 @@
+/* HadeethEnc API docs - hadeethenc.com's olive green over Starlight's defaults. */
+:root {
+  --sl-font: "Inter", system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Accent: the site's green (#66803A), lifted to read on dark. */
+  --sl-color-accent-low: #2a361a;
+  --sl-color-accent: #8aa65a;
+  --sl-color-accent-high: #d5e2b6;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #f0f2ec;
+  --sl-color-gray-2: #c8ccbf;
+  --sl-color-gray-3: #92998a;
+  --sl-color-gray-4: #5d6555;
+  --sl-color-gray-5: #3c4337;
+  --sl-color-gray-6: #2a3026;
+  --sl-color-black: #1a1e17;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e8eedb;
+  --sl-color-accent: #66803a;
+  --sl-color-accent-high: #4e6330;
+  --sl-color-white: #1a1e17;
+  --sl-color-gray-1: #2a3026;
+  --sl-color-gray-2: #3c4337;
+  --sl-color-gray-3: #5d6555;
+  --sl-color-gray-4: #92998a;
+  --sl-color-gray-5: #c8ccbf;
+  --sl-color-gray-6: #f0f2ec;
+  --sl-color-gray-7: #f7f9f3;
+  --sl-color-black: #ffffff;
+}
+
+/* Arabic pages: an Arabic UI font, slightly larger. */
+:root[lang="ar"],
+[lang="ar"] {
+  --sl-font: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+}
+[lang="ar"] .sl-markdown-content {
+  font-size: 1.04rem;
+  line-height: 1.9;
+}
+
+/* Arabic inside English pages (field values, examples). */
+.sl-markdown-content code,
+.sl-markdown-content pre {
+  font-family: var(--sl-font-mono), "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* Endpoint headings: method badge + path. */
+.sl-markdown-content .endpoint {
+  font-family: var(--sl-font-mono);
+  font-size: 0.95rem;
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  display: inline-block;
+  margin: 0.25rem 0 1rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.sl-markdown-content .endpoint .method {
+  color: #fff;
+  background: #66803a;
+  border-radius: 4px;
+  padding: 0.05rem 0.5rem;
+  margin-inline-end: 0.6rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+/* Parameter tables: the name column never wraps. */
+.sl-markdown-content table td:first-child code {
+  white-space: nowrap;
+}
+
+/* JSON examples stay left-to-right on Arabic pages (the wire format is). */
+[lang="ar"] .sl-markdown-content pre {
+  direction: ltr;
+  text-align: left;
+}
+
+/* The Scalar reference page gets the full width. */
+.scalar-page .sl-markdown-content {
+  max-width: none;
+}
