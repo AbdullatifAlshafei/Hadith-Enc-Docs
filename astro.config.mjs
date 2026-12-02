@@ -77,10 +77,19 @@ export default defineConfig({
             { ...t('Categories', 'التصنيفات'), slug: 'reference/categories' },
             { ...t('Hadiths', 'الأحاديث'), slug: 'reference/hadeeths' },
             { ...t('Search', 'البحث'), slug: 'reference/search' },
-            { ...t('MCP server', 'خادم MCP'), slug: 'reference/mcp' },
+            { ...t('HadeethEnc MCP server', 'خادم MCP للموسوعة'), slug: 'reference/mcp' },
             { ...t('OpenAPI', 'OpenAPI'), slug: 'reference/openapi' },
           ],
         },
+        {
+          ...t('Developer tools', 'أدوات المطورين'),
+          items: [
+            { ...t('Unified platform', 'المنصة الموحدة'), slug: 'tools/platform' },
+            { ...t('SDK', 'حزمة SDK'), slug: 'tools/sdk' },
+            { ...t('MCP', 'MCP'), slug: 'tools/mcp' },
+          ],
+        },
+        { ...t('FAQ', 'الأسئلة الشائعة'), slug: 'faq' },
         { ...t('Terms of use', 'شروط الاستخدام'), slug: 'terms' },
         { ...t('Changelog', 'سجل التغييرات'), slug: 'changelog' },
       ],
@@ -90,7 +99,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'HadeethEnc API',
           description:
-            'Public, read-only JSON API over HadeethEnc.com: authentic hadiths with their text, grade, source, simplified explanation, benefits and word meanings, in Arabic and translated into dozens of languages, organised in a category tree. Base URL https://hadeethenc.com/api/v1, no authentication. An MCP server at https://hadeethenc.com/mcp/ exposes the same data as tools. Machine-readable contract: ' + docsUrl + '/openapi.json',
+            'Public, read-only JSON API over HadeethEnc.com: authentic hadiths with their text, grade, source, simplified explanation, benefits and word meanings, in Arabic and translated into dozens of languages, organised in a category tree. Base URL https://hadeethenc.com/api/v1, no authentication. An MCP server at https://hadeethenc.com/mcp/ exposes the same data as tools; https://mcp.islamiccontent.org/mcp covers the Quran, hadiths and the IslamHouse library together. SDK: islamic-content-sdk on npm and PyPI. All the Association\'s encyclopedias are listed on its unified developer platform, https://dev.islamiccontent.org. Machine-readable contract: ' + docsUrl + '/openapi.json',
           details:
             'The site is bilingual; the English pages are the reference. Ids and counts are returned as strings. Arabic text is returned as is, with its diacritics.',
           promote: ['index*', 'getting-started*', 'reference/**'],

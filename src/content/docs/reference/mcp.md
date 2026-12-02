@@ -9,6 +9,10 @@ HadeethEnc as tools for AI assistants: a [Model Context Protocol](https://modelc
 
 No key and no session: each request stands alone.
 
+:::tip
+This server covers HadeethEnc only. For an assistant that should also answer from the Quran and the IslamHouse library, use the Association's unified server, `https://mcp.islamiccontent.org/mcp`: see [MCP](/tools/mcp/).
+:::
+
 ## Connect an assistant
 
 Add the server by URL in any client that supports remote MCP servers:
