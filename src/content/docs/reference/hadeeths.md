@@ -1,6 +1,6 @@
 ---
 title: "Hadiths"
-description: "List the hadiths of a category one page at a time, then fetch one hadith or several in full: text, grade, source, explanation, benefits, word meanings and references."
+description: "List the hadiths of a category page by page, then fetch one or several in full: text, grade, source, explanation, benefits, word meanings, references."
 ---
 
 List the hadiths of a category one page at a time, then fetch one hadith or several in full. The fields are explained in [Concepts](/concepts/#the-hadith).

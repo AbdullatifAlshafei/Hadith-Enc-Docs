@@ -1,6 +1,6 @@
 ---
 title: "MCP"
-description: "Three MCP servers give AI assistants HadeethEnc: the Association's unified server for the Quran, hadiths and the IslamHouse library, HadeethEnc's own server, and a local npm package."
+description: "MCP servers that give AI assistants HadeethEnc: the unified server for the Quran, hadiths and IslamHouse, HadeethEnc's own server, and an npm package."
 ---
 
 MCP (Model Context Protocol) is the open standard AI assistants such as Claude, ChatGPT, Cursor and VS Code use to call outside data sources. Three servers give them HadeethEnc:

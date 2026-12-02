@@ -1,0 +1,20 @@
+{
+  "logo": "src/assets/logo-dark.png",
+  "logoHeight": 110,
+  "bg": "#1a1e17",
+  "accent": "#8aa65a",
+  "text": "#d5e2b6",
+  "url": "abdullatifalshafei.github.io/Hadith-Enc-Docs",
+  "en": {
+    "title": "HadeethEnc API",
+    "titleSize": 84,
+    "line1": "Authentic hadiths with explanations and translations",
+    "line2": "in 70+ languages. Free JSON API, SDK and MCP server."
+  },
+  "ar": {
+    "title": "واجهة موسوعة الأحاديث النبوية البرمجية",
+    "titleSize": 64,
+    "line1": "أحاديث نبوية مع شروحها وترجماتها بأكثر من 70 لغة",
+    "line2": "واجهة JSON مجانية، وحزمة SDK، وخادم MCP"
+  }
+}

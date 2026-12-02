@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-description: "The questions developers and publishers ask HadeethEnc most often: using the content, paid apps and ads, credit and versions, data and the API, the content itself, and reporting mistakes."
+description: "Answers to what developers ask HadeethEnc most: using the content, paid apps and ads, credit, versions, downloads, the API and reporting mistakes."
 ---
 
 The questions developers and publishers ask HadeethEnc most often, from the messages the team has received since 2020, most common first. The answers follow HadeethEnc's published terms and the team's replies.
