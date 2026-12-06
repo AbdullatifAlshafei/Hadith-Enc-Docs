@@ -42,7 +42,7 @@ curl "https://hadeethenc.com/api/v1/hadeeths/list/?language=ar&category_id=1&pag
 |---|---|
 | `data[].id` | معرّف الحديث. أرسله إلى `/hadeeths/one/` أو `/hadeeths/multiple/` لاسترجاع الحديث كاملًا. |
 | `data[].title` | عنوان الحديث باللغة المطلوبة. |
-| `data[].translations` | رموز كل اللغات المتاح بها الحديث. |
+| `data[].translations` | رموز كل اللغات التي تُرجم إليها الحديث. |
 | `meta.total_items` | عدد الأحاديث في التصنيف والتصنيفات الفرعية تحته، باللغة المطلوبة (يساوي `hadeeths_count` للتصنيف). |
 | `meta.last_page` | رقم الصفحة الأخيرة بحسب قيمة `per_page`. إذا طلبت صفحة بعدها، فستكون `data` قائمة فارغة `[]`. |
 
